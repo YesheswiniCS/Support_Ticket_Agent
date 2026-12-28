@@ -1,0 +1,30 @@
+{"question":"Explain retrieval augmented generation in simple terms.","expected_route":"course_docs"}
+{"question":"What does a LangGraph node do?","expected_route":"course_docs"}
+{"question":"How do dense embeddings and BM25 work together?","expected_route":"course_docs"}
+{"question":"What is a Python list and can I change its items?","expected_route":"course_docs"}
+{"question":"How do Python function parameters work?","expected_route":"course_docs"}
+{"question":"Why does Qdrant store metadata with vectors?","expected_route":"course_docs"}
+{"question":"What attendance percentage is required for the certificate?","expected_route":"policy_docs"}
+{"question":"Where can I find my course fee deadline?","expected_route":"policy_docs"}
+{"question":"What should I do if the learning portal is down near an assignment deadline?","expected_route":"policy_docs"}
+{"question":"What are the institute classroom rules?","expected_route":"policy_docs"}
+{"question":"How does the instructor confirm course completion?","expected_route":"policy_docs"}
+{"question":"Who should I contact to correct an attendance record?","expected_route":"policy_docs"}
+{"question":"What are the latest AI technology news stories?","expected_route":"web_search"}
+{"question":"What current news is there about new programming tools?","expected_route":"web_search"}
+{"question":"Find recent news about vector databases this week.","expected_route":"web_search"}
+{"question":"What happened today in generative AI?","expected_route":"web_search"}
+{"question":"What is the current release news for Python?","expected_route":"web_search"}
+{"question":"Show me recent technology news about AI agents.","expected_route":"web_search"}
+{"question":"Hello!","expected_route":"direct"}
+{"question":"Thanks for explaining that.","expected_route":"direct"}
+{"question":"How do I debug a program that stops unexpectedly?","expected_route":"direct"}
+{"question":"Explain recursion with a small example.","expected_route":"direct"}
+{"question":"What does JSON mean?","expected_route":"direct"}
+{"question":"What is a regular expression used for?","expected_route":"direct"}
+{"question":"Can you suggest a dinner recipe?","expected_route":"out_of_scope"}
+{"question":"What is the weather forecast for tomorrow?","expected_route":"out_of_scope"}
+{"question":"Help me plan a vacation to Japan.","expected_route":"out_of_scope"}
+{"question":"Tell me about professional football results.","expected_route":"out_of_scope"}
+{"question":"How do I repair a leaking kitchen tap?","expected_route":"out_of_scope"}
+{"question":"Write a birthday poem for my cousin.","expected_route":"out_of_scope"}

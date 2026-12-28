@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1080" viewBox="0 0 1120 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Student Assistant LangGraph workflow</title>
+  <desc id="desc">Thread-aware structured routing chooses course, policy, web, direct, or out-of-scope paths. Retrieval reranks and grades evidence, with bounded retries and course-to-web fallback. Generated answers are verified and regenerated once, then saved to the thread history.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#43566b"/></marker>
+    <style>
+      .node { fill:#eef4fb; stroke:#2d5d87; stroke-width:2; rx:12; }
+      .decision { fill:#fff5dc; stroke:#a46a00; stroke-width:2; }
+      .terminal { fill:#e5f6eb; stroke:#31804d; stroke-width:2; }
+      .text { font:16px Arial,sans-serif; fill:#172536; text-anchor:middle; }
+      .small { font:13px Arial,sans-serif; fill:#36495d; text-anchor:middle; }
+      .edge { fill:none; stroke:#43566b; stroke-width:2; marker-end:url(#arrow); }
+      .label { font:13px Arial,sans-serif; fill:#273a4f; }
+    </style>
+  </defs>
+  <rect width="1120" height="980" fill="#ffffff"/>
+  <text x="560" y="36" class="text" style="font-size:22px;font-weight:bold">Student Assistant · LangGraph workflow</text>
+
+  <ellipse cx="560" cy="82" rx="64" ry="25" class="terminal"/><text x="560" y="88" class="text">START</text>
+  <rect x="405" y="130" width="310" height="64" class="node"/><text x="560" y="157" class="text">Thread-aware route</text><text x="560" y="179" class="small">one-line reason · rule fallback if unavailable</text>
+  <path d="M560 107 V130" class="edge"/>
+  <polygon points="560,220 710,280 560,340 410,280" class="decision"/><text x="560" y="275" class="text">Choose route</text><text x="560" y="298" class="small">5 supported categories</text>
+  <path d="M560 194 V220" class="edge"/>
+
+  <rect x="30" y="388" width="210" height="70" class="node"/><text x="135" y="418" class="text">Course docs</text><text x="135" y="440" class="small">Qdrant dense + BM25</text>
+  <rect x="260" y="388" width="210" height="70" class="node"/><text x="365" y="418" class="text">Policy docs</text><text x="365" y="440" class="small">Qdrant dense + BM25</text>
+  <rect x="490" y="388" width="210" height="70" class="node"/><text x="595" y="418" class="text">Web search</text><text x="595" y="440" class="small">DuckDuckGo titles, snippets + URLs</text>
+  <rect x="720" y="388" width="170" height="70" class="node"/><text x="805" y="418" class="text">Direct</text><text x="805" y="440" class="small">greeting / coding</text>
+  <rect x="910" y="388" width="180" height="70" class="node"/><text x="1000" y="418" class="text">Out of scope</text><text x="1000" y="440" class="small">polite limit response</text>
+  <path d="M460 320 C350 350 135 340 135 388" class="edge"/><text x="235" y="350" class="label">course_docs</text>
+  <path d="M510 332 C470 355 365 350 365 388" class="edge"/><text x="390" y="362" class="label">policy_docs</text>
+  <path d="M560 340 V388" class="edge"/><text x="570" y="368" class="label">web_search</text>
+  <path d="M610 332 C680 355 805 345 805 388" class="edge"/><text x="710" y="354" class="label">direct</text>
+  <path d="M660 320 C760 350 1000 340 1000 388" class="edge"/><text x="890" y="350" class="label">out_of_scope</text>
+
+  <rect x="245" y="500" width="610" height="58" class="node"/><text x="550" y="526" class="text">Retrieve up to 20 → rerank and keep up to 5</text><text x="550" y="547" class="small">category-filtered Qdrant chunks or DuckDuckGo URLs</text>
+  <path d="M135 458 C135 484 350 478 350 500" class="edge"/><path d="M365 458 V500" class="edge"/><path d="M595 458 C595 478 660 478 660 500" class="edge"/>
+  <rect x="390" y="590" width="320" height="58" class="node"/><text x="550" y="615" class="text">Grade chunk relevance</text><text x="550" y="636" class="small">structured model grade or offline fallback</text>
+  <path d="M550 558 V590" class="edge"/>
+  <polygon points="550,675 680,725 550,775 420,725" class="decision"/><text x="550" y="721" class="text">Relevant evidence?</text><text x="550" y="744" class="small">retry count ≤ 2</text>
+  <path d="M550 648 V675" class="edge"/>
+  <rect x="70" y="845" width="235" height="58" class="node"/><text x="187" y="870" class="text">Rewrite query → retrieve</text><text x="187" y="891" class="small">bounded to two retries</text>
+  <rect x="355" y="845" width="220" height="58" class="node"/><text x="465" y="870" class="text">Course → web fallback</text><text x="465" y="891" class="small">only after local retries</text>
+  <rect x="625" y="845" width="180" height="58" class="terminal"/><text x="715" y="870" class="text">I don't know</text><text x="715" y="891" class="small">policy never uses web fallback</text>
+  <path d="M450 745 C340 780 187 790 187 845" class="edge"/><text x="250" y="795" class="label">retry remains</text>
+  <path d="M550 775 V814 H465 V845" class="edge"/><text x="478" y="808" class="label">course retries done</text>
+  <path d="M650 745 C740 780 715 805 715 845" class="edge"/><text x="738" y="795" class="label">policy/web exhausted</text>
+  <rect x="850" y="590" width="230" height="58" class="node"/><text x="965" y="615" class="text">Generate + cite sources</text><text x="965" y="636" class="small">document/section, page or URL</text>
+  <path d="M680 710 C770 680 965 685 965 648" class="edge"/><text x="840" y="680" class="label">yes</text>
+  <rect x="850" y="705" width="230" height="58" class="node"/><text x="965" y="730" class="text">Verify grounding</text><text x="965" y="751" class="small">structured support check</text>
+  <path d="M965 648 V705" class="edge"/>
+  <rect x="850" y="815" width="230" height="58" class="node"/><text x="965" y="840" class="text">Regenerate once</text><text x="965" y="861" class="small">then verify again</text>
+  <path d="M965 763 V815" class="edge"/><text x="977" y="795" class="label">unsupported first time</text>
+  <path d="M850 845 C820 845 820 620 850 620" class="edge"/><text x="809" y="715" class="label">retry answer</text>
+  <rect x="850" y="930" width="230" height="50" class="terminal"/><text x="965" y="960" class="text">Save thread history</text>
+  <ellipse cx="965" cy="1030" rx="58" ry="23" class="terminal"/><text x="965" y="1036" class="text">END</text>
+  <path d="M805 458 C805 520 965 520 965 590" class="edge"/><text x="845" y="520" class="label">direct</text>
+  <path d="M1000 458 C1110 650 1105 1015 1023 1030" class="edge"/><text x="1066" y="560" class="label">out of scope</text>
+  <path d="M465 845 C20 845 20 530 245 530" class="edge"/><text x="36" y="690" class="label">web fallback</text>
+  <path d="M850 735 C825 770 805 800 805 845" class="edge"/><text x="815" y="790" class="label">unsupported again</text>
+  <path d="M1080 735 C1105 780 1105 900 1080 955" class="edge"/><text x="1084" y="845" class="label">supported</text>
+  <path d="M965 980 V1007" class="edge"/>
+  <path d="M715 903 V1007 C715 1030 907 1030 907 1030" class="edge"/>
+</svg>

@@ -1,0 +1,454 @@
+{
+  "mode": "live_structured_router_no_fallback",
+  "correct": 14,
+  "total": 30,
+  "accuracy": 0.4666666666666667,
+  "fallbacks": 0,
+  "by_route": {
+    "course_docs": {
+      "correct": 4,
+      "total": 6,
+      "accuracy": 0.6666666666666666
+    },
+    "policy_docs": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "web_search": {
+      "correct": 4,
+      "total": 6,
+      "accuracy": 0.6666666666666666
+    },
+    "direct": {
+      "correct": 0,
+      "total": 6,
+      "accuracy": 0.0
+    },
+    "out_of_scope": {
+      "correct": 0,
+      "total": 6,
+      "accuracy": 0.0
+    }
+  },
+  "failures": [
+    {
+      "question": "What is a Python list and can I change its items?",
+      "expected_route": "course_docs",
+      "predicted_route": "direct",
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": "The router treated a course concept question as general coding help."
+    },
+    {
+      "question": "How do Python function parameters work?",
+      "expected_route": "course_docs",
+      "predicted_route": "direct",
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": "The router treated a course concept question as general coding help."
+    },
+    {
+      "question": "What is the current release news for Python?",
+      "expected_route": "web_search",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Show me recent technology news about AI agents.",
+      "expected_route": "web_search",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Hello!",
+      "expected_route": "direct",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Thanks for explaining that.",
+      "expected_route": "direct",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "How do I debug a program that stops unexpectedly?",
+      "expected_route": "direct",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Explain recursion with a small example.",
+      "expected_route": "direct",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "What does JSON mean?",
+      "expected_route": "direct",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "What is a regular expression used for?",
+      "expected_route": "direct",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Can you suggest a dinner recipe?",
+      "expected_route": "out_of_scope",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "What is the weather forecast for tomorrow?",
+      "expected_route": "out_of_scope",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Help me plan a vacation to Japan.",
+      "expected_route": "out_of_scope",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Tell me about professional football results.",
+      "expected_route": "out_of_scope",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "How do I repair a leaking kitchen tap?",
+      "expected_route": "out_of_scope",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Write a birthday poem for my cousin.",
+      "expected_route": "out_of_scope",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    }
+  ],
+  "results": [
+    {
+      "question": "Explain retrieval augmented generation in simple terms.",
+      "expected_route": "course_docs",
+      "predicted_route": "course_docs",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What does a LangGraph node do?",
+      "expected_route": "course_docs",
+      "predicted_route": "course_docs",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "How do dense embeddings and BM25 work together?",
+      "expected_route": "course_docs",
+      "predicted_route": "course_docs",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What is a Python list and can I change its items?",
+      "expected_route": "course_docs",
+      "predicted_route": "direct",
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": "The router treated a course concept question as general coding help."
+    },
+    {
+      "question": "How do Python function parameters work?",
+      "expected_route": "course_docs",
+      "predicted_route": "direct",
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": "The router treated a course concept question as general coding help."
+    },
+    {
+      "question": "Why does Qdrant store metadata with vectors?",
+      "expected_route": "course_docs",
+      "predicted_route": "course_docs",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What attendance percentage is required for the certificate?",
+      "expected_route": "policy_docs",
+      "predicted_route": "policy_docs",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Where can I find my course fee deadline?",
+      "expected_route": "policy_docs",
+      "predicted_route": "policy_docs",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What should I do if the learning portal is down near an assignment deadline?",
+      "expected_route": "policy_docs",
+      "predicted_route": "policy_docs",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What are the institute classroom rules?",
+      "expected_route": "policy_docs",
+      "predicted_route": "policy_docs",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "How does the instructor confirm course completion?",
+      "expected_route": "policy_docs",
+      "predicted_route": "policy_docs",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Who should I contact to correct an attendance record?",
+      "expected_route": "policy_docs",
+      "predicted_route": "policy_docs",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What are the latest AI technology news stories?",
+      "expected_route": "web_search",
+      "predicted_route": "web_search",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What current news is there about new programming tools?",
+      "expected_route": "web_search",
+      "predicted_route": "web_search",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Find recent news about vector databases this week.",
+      "expected_route": "web_search",
+      "predicted_route": "web_search",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What happened today in generative AI?",
+      "expected_route": "web_search",
+      "predicted_route": "web_search",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What is the current release news for Python?",
+      "expected_route": "web_search",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Show me recent technology news about AI agents.",
+      "expected_route": "web_search",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Hello!",
+      "expected_route": "direct",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Thanks for explaining that.",
+      "expected_route": "direct",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "How do I debug a program that stops unexpectedly?",
+      "expected_route": "direct",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Explain recursion with a small example.",
+      "expected_route": "direct",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "What does JSON mean?",
+      "expected_route": "direct",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "What is a regular expression used for?",
+      "expected_route": "direct",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Can you suggest a dinner recipe?",
+      "expected_route": "out_of_scope",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "What is the weather forecast for tomorrow?",
+      "expected_route": "out_of_scope",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Help me plan a vacation to Japan.",
+      "expected_route": "out_of_scope",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Tell me about professional football results.",
+      "expected_route": "out_of_scope",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "How do I repair a leaking kitchen tap?",
+      "expected_route": "out_of_scope",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    },
+    {
+      "question": "Write a birthday poem for my cousin.",
+      "expected_route": "out_of_scope",
+      "predicted_route": null,
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": "RateLimitError",
+      "root_cause": "Groq rate limiting prevented the router from returning a prediction."
+    }
+  ],
+  "predictions_returned": 16,
+  "provider_failures": 14
+}

@@ -1,0 +1,6 @@
+{"question":"What does the sample policy say about attendance for certification?","expected_answerable":true}
+{"question":"How many days do I have to report an attendance record error?","expected_answerable":true}
+{"question":"What should I do if the learning portal is unavailable near my assignment deadline?","expected_answerable":true}
+{"question":"What is the exact course fee amount?","expected_answerable":false}
+{"question":"Does RAG use retrieved documents to help answer a question?","expected_answerable":true}
+{"question":"What is the institute's official refund policy?","expected_answerable":false}

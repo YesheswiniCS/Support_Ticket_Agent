@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-28",
+  "provider": "duckduckgo",
+  "package": "ddgs",
+  "package_version": "9.16.1",
+  "supported_backend": true,
+  "minimal_query": {
+    "question": "Python latest release",
+    "max_results": 1,
+    "outcome": "no_results",
+    "exception_class": "DDGSException",
+    "exception_reason": "No results found.",
+    "result_urls": []
+  },
+  "latest_python_api_route": {
+    "question": "What changed in Python this year?",
+    "http_status": 200,
+    "route": "web_search",
+    "answer": "I don't know.",
+    "source_count": 0,
+    "source_urls": []
+  },
+  "tavily_key_required": false
+}

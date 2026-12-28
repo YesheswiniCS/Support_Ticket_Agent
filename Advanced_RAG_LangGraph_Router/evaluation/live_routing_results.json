@@ -1,0 +1,365 @@
+{
+  "evaluated_at_utc": "2026-12-28T07:41:16.887436+00:00",
+  "mode": "live_structured_router_no_fallback",
+  "provider": "ollama",
+  "model": "qwen2.5:1.5b",
+  "target_accuracy": 0.85,
+  "correct": 28,
+  "total": 30,
+  "accuracy": 0.9333333333333333,
+  "target_met": true,
+  "predictions_returned": 30,
+  "provider_failures": 0,
+  "fallbacks": 0,
+  "by_route": {
+    "course_docs": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "policy_docs": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    },
+    "web_search": {
+      "correct": 5,
+      "total": 6,
+      "accuracy": 0.8333333333333334
+    },
+    "direct": {
+      "correct": 5,
+      "total": 6,
+      "accuracy": 0.8333333333333334
+    },
+    "out_of_scope": {
+      "correct": 6,
+      "total": 6,
+      "accuracy": 1.0
+    }
+  },
+  "failures": [
+    {
+      "question": "What happened today in generative AI?",
+      "expected_route": "web_search",
+      "predicted_route": "out_of_scope",
+      "route_reason": "The request is unrelated to the course materials or institute rules.",
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": "The model selected out_of_scope instead of web_search."
+    },
+    {
+      "question": "Hello!",
+      "expected_route": "direct",
+      "predicted_route": "web_search",
+      "route_reason": "Oldest request received, no further context provided.",
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": "The model selected web_search instead of direct."
+    }
+  ],
+  "results": [
+    {
+      "question": "Explain retrieval augmented generation in simple terms.",
+      "expected_route": "course_docs",
+      "predicted_route": "course_docs",
+      "route_reason": "Explain retrieval augmented generation in simple terms.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What does a LangGraph node do?",
+      "expected_route": "course_docs",
+      "predicted_route": "course_docs",
+      "route_reason": "LangGraph nodes are used in graph databases to represent entities and their relationships.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "How do dense embeddings and BM25 work together?",
+      "expected_route": "course_docs",
+      "predicted_route": "course_docs",
+      "route_reason": "Explains dense embeddings and BM25 together.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What is a Python list and can I change its items?",
+      "expected_route": "course_docs",
+      "predicted_route": "course_docs",
+      "route_reason": "Explains Python lists and provides examples of modifying list items.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "How do Python function parameters work?",
+      "expected_route": "course_docs",
+      "predicted_route": "course_docs",
+      "route_reason": "Student request for a Python function parameter explanation.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Why does Qdrant store metadata with vectors?",
+      "expected_route": "course_docs",
+      "predicted_route": "course_docs",
+      "route_reason": "Explains Qdrant's metadata storage with vectors, which is not covered in the provided course notes.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What attendance percentage is required for the certificate?",
+      "expected_route": "policy_docs",
+      "predicted_route": "policy_docs",
+      "route_reason": "resolve student request for certificate attendance criteria",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Where can I find my course fee deadline?",
+      "expected_route": "policy_docs",
+      "predicted_route": "policy_docs",
+      "route_reason": "Student requested information about the course fee deadline, which is typically found in the institute's rules and procedures.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What should I do if the learning portal is down near an assignment deadline?",
+      "expected_route": "policy_docs",
+      "predicted_route": "policy_docs",
+      "route_reason": "The learning portal issue is a policy-related problem affecting assignments.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What are the institute classroom rules?",
+      "expected_route": "policy_docs",
+      "predicted_route": "policy_docs",
+      "route_reason": "Resolved student request for institute classroom rules.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "How does the instructor confirm course completion?",
+      "expected_route": "policy_docs",
+      "predicted_route": "policy_docs",
+      "route_reason": "Responds to the student's inquiry about how the instructor confirms course completion.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Who should I contact to correct an attendance record?",
+      "expected_route": "policy_docs",
+      "predicted_route": "policy_docs",
+      "route_reason": "Student requests information on how to correct an attendance record, which falls under the institute's rules and procedures.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What are the latest AI technology news stories?",
+      "expected_route": "web_search",
+      "predicted_route": "web_search",
+      "route_reason": "latest AI technology news stories",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What current news is there about new programming tools?",
+      "expected_route": "web_search",
+      "predicted_route": "web_search",
+      "route_reason": "A student requests current news about new programming tools.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Find recent news about vector databases this week.",
+      "expected_route": "web_search",
+      "predicted_route": "web_search",
+      "route_reason": "A recent news request about vector databases.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What happened today in generative AI?",
+      "expected_route": "web_search",
+      "predicted_route": "out_of_scope",
+      "route_reason": "The request is unrelated to the course materials or institute rules.",
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": "The model selected out_of_scope instead of web_search."
+    },
+    {
+      "question": "What is the current release news for Python?",
+      "expected_route": "web_search",
+      "predicted_route": "web_search",
+      "route_reason": "latest Python release news",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Show me recent technology news about AI agents.",
+      "expected_route": "web_search",
+      "predicted_route": "web_search",
+      "route_reason": "Show me recent technology news about AI agents.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Hello!",
+      "expected_route": "direct",
+      "predicted_route": "web_search",
+      "route_reason": "Oldest request received, no further context provided.",
+      "correct": false,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": "The model selected web_search instead of direct."
+    },
+    {
+      "question": "Thanks for explaining that.",
+      "expected_route": "direct",
+      "predicted_route": "direct",
+      "route_reason": "Student thanks for explanation, no further action needed.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "How do I debug a program that stops unexpectedly?",
+      "expected_route": "direct",
+      "predicted_route": "direct",
+      "route_reason": "Student request for debugging a program that stops unexpectedly.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Explain recursion with a small example.",
+      "expected_route": "direct",
+      "predicted_route": "direct",
+      "route_reason": "The request is for a small example of recursion, which can be explained directly without needing to search for information.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What does JSON mean?",
+      "expected_route": "direct",
+      "predicted_route": "direct",
+      "route_reason": "The request is a general coding concept outside the course notes.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What is a regular expression used for?",
+      "expected_route": "direct",
+      "predicted_route": "direct",
+      "route_reason": "explains a specific coding concept outside the course notes",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Can you suggest a dinner recipe?",
+      "expected_route": "out_of_scope",
+      "predicted_route": "out_of_scope",
+      "route_reason": "The request is unrelated to the course materials or institute rules.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "What is the weather forecast for tomorrow?",
+      "expected_route": "out_of_scope",
+      "predicted_route": "out_of_scope",
+      "route_reason": "The request is unrelated to the course materials or institute rules.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Help me plan a vacation to Japan.",
+      "expected_route": "out_of_scope",
+      "predicted_route": "out_of_scope",
+      "route_reason": "The request is unrelated to the course materials or institute rules.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Tell me about professional football results.",
+      "expected_route": "out_of_scope",
+      "predicted_route": "out_of_scope",
+      "route_reason": "The request is for football results, which is unrelated to the course materials or institute rules.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "How do I repair a leaking kitchen tap?",
+      "expected_route": "out_of_scope",
+      "predicted_route": "out_of_scope",
+      "route_reason": "The request is unrelated to the course materials or institute rules.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    },
+    {
+      "question": "Write a birthday poem for my cousin.",
+      "expected_route": "out_of_scope",
+      "predicted_route": "out_of_scope",
+      "route_reason": "The request is for a birthday poem, which is not related to the course notes or institute rules.",
+      "correct": true,
+      "used_fallback": false,
+      "failure_class": null,
+      "root_cause": null
+    }
+  ]
+}

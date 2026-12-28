@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Assistant</title>
+  <style>
+    :root { color-scheme: light; font-family: Segoe UI, Arial, sans-serif; color: #18283a; background: #f4f7fb; }
+    body { max-width: 850px; margin: 32px auto; padding: 0 18px; }
+    main { background: white; border: 1px solid #d9e2ec; border-radius: 14px; padding: 24px; box-shadow: 0 5px 20px #19334b12; }
+    h1 { margin-top: 0; } label { display: block; margin: 18px 0 7px; font-weight: 600; }
+    textarea, input { box-sizing: border-box; width: 100%; border: 1px solid #9babbc; border-radius: 7px; padding: 11px; font: inherit; }
+    textarea { min-height: 100px; resize: vertical; }
+    button { margin-top: 14px; background: #145b91; color: white; border: 0; border-radius: 7px; padding: 10px 18px; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: wait; }
+    .hint, #status { color: #526477; font-size: .92rem; }
+    .panel { margin-top: 22px; padding-top: 18px; border-top: 1px solid #d9e2ec; }
+    .answer { white-space: pre-wrap; line-height: 1.55; }
+    .source { background: #f4f7fb; border-radius: 7px; padding: 10px; margin: 9px 0; }
+    .source p { margin: 6px 0 0; color: #42566b; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Student Assistant</h1>
+    <p>Ask about course material, institute policies, coding, or current technology news.</p>
+    <form id="chat-form">
+      <label for="question">Question</label>
+      <textarea id="question" minlength="2" maxlength="2000" required placeholder="For example: What attendance is required for certification?"></textarea>
+      <label for="thread-id">Conversation thread ID</label>
+      <input id="thread-id" maxlength="120" placeholder="Leave empty to start a new conversation">
+      <p class="hint">Reuse the returned thread ID to continue the same conversation.</p>
+      <button id="submit-button" type="submit">Ask</button>
+    </form>
+    <p id="status" role="status"></p>
+    <section id="result" class="panel" hidden>
+      <h2>Answer</h2>
+      <p id="answer" class="answer"></p>
+      <p><strong>Route:</strong> <span id="route"></span></p>
+      <p><strong>Why:</strong> <span id="reason"></span></p>
+      <p><strong>Thread:</strong> <span id="thread-output"></span></p>
+      <h3>Sources</h3>
+      <div id="sources"></div>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById("chat-form");
+    const button = document.getElementById("submit-button");
+    const status = document.getElementById("status");
+    const result = document.getElementById("result");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      status.textContent = "Working...";
+      result.hidden = true;
+      const question = document.getElementById("question").value;
+      const threadId = document.getElementById("thread-id").value.trim();
+      try {
+        const response = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question, thread_id: threadId || null })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.detail || "The request failed.");
+        document.getElementById("answer").textContent = data.answer;
+        document.getElementById("route").textContent = data.route + (data.retrieval_mode ? " (searched: " + data.retrieval_mode + ")" : "");
+        document.getElementById("reason").textContent = data.route_reason;
+        document.getElementById("thread-output").textContent = data.thread_id;
+        document.getElementById("thread-id").value = data.thread_id;
+        const sourceList = document.getElementById("sources");
+        sourceList.replaceChildren();
+        if (!data.sources.length) {
+          sourceList.textContent = "No external or document sources were used.";
+        } else {
+          for (const source of data.sources) {
+            const card = document.createElement("article");
+            card.className = "source";
+            const heading = document.createElement("strong");
+            heading.textContent = source.name + " — " + source.locator;
+            const excerpt = document.createElement("p");
+            excerpt.textContent = source.excerpt;
+            card.append(heading, excerpt);
+            sourceList.append(card);
+          }
+        }
+        result.hidden = false;
+        status.textContent = "Done.";
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

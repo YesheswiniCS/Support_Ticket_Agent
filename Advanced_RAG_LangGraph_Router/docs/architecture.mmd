@@ -1,0 +1,24 @@
+flowchart TD
+    start([START]) --> classify[Thread-aware structured route + one-line reason]
+    classify -->|course_docs| retrieve[Hybrid retrieval: top 20]
+    classify -->|policy_docs| retrieve
+    classify -->|web_search| search[DuckDuckGo results: title, snippet and URL]
+    search --> retrieve
+    classify -->|direct| generate[Generate answer + citations]
+    classify -->|out_of_scope| outside[Explain supported topics]
+    retrieve --> rerank[Cross-encoder: keep top 5]
+    rerank --> grade[Grade chunk relevance]
+    grade -->|relevant evidence| generate
+    grade -->|course: retries remain| rewrite[Rewrite query; max 2 retries]
+    rewrite --> retrieve
+    grade -->|course: retries exhausted| webfallback[Fallback to DuckDuckGo search]
+    webfallback --> retrieve
+    grade -->|policy/web: retries exhausted| unknown[Return I don't know]
+    generate --> verify[Structured grounding check]
+    verify -->|supported| finish[Save assistant turn to thread history]
+    verify -->|unsupported, first time| regenerate[Regenerate once]
+    regenerate --> generate
+    verify -->|unsupported after retry| unknown
+    finish --> done([END])
+    outside --> done
+    unknown --> done
